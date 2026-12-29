@@ -12,13 +12,33 @@ class Flambeau < Formula
   def install
     python3 = Formula["python@3.12"].opt_bin/"python3.12"
     virtualenv_create(libexec, python3)
+
+    wheelhouse = libexec/"wheelhouse"
+    wheelhouse.mkpath
+    system python3, "-m", "pip", "wheel", "--no-cache-dir",
+           "--wheel-dir=#{wheelhouse}", buildpath
+
+    (bin/"flambeau").write <<~SH
+      #!/bin/sh
+      exec "#{libexec}/bin/flambeau" "$@"
+    SH
+    chmod 0755, bin/"flambeau"
+  end
+
+  def post_install
+    wheelhouse = libexec/"wheelhouse"
+    return unless wheelhouse.exist?
+
+    python3 = Formula["python@3.12"].opt_bin/"python3.12"
     system python3, "-m", "pip", "--python=#{libexec}/bin/python",
-           "install", "--no-cache-dir", buildpath
-    bin.install_symlink libexec/"bin/flambeau"
+           "install", "--no-index", "--find-links=#{wheelhouse}",
+           "--no-cache-dir", "flambeau==#{version}"
+    rm_r wheelhouse
   end
 
   test do
     assert_match "Flambeau", shell_output("#{bin}/flambeau --help")
-    assert_equal "1.0.0", shell_output("#{libexec}/bin/python -c 'import flambeau; print(flambeau.__version__)'").strip
+    assert_equal "1.0.0",
+                 shell_output("#{libexec}/bin/python -c 'import flambeau; print(flambeau.__version__)'").strip
   end
 end
