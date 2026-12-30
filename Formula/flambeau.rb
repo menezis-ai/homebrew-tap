@@ -3,8 +3,8 @@ class Flambeau < Formula
 
   desc "Document-owned graph and hybrid retrieval engine on Memgraph"
   homepage "https://flambeau.dev"
-  url "https://files.pythonhosted.org/packages/55/b8/3ce7621e81b9fc10453e9d26a8ea8ad8a84cbce54fd30470c3e310c2318f/flambeau-1.0.1.tar.gz"
-  sha256 "7d72507027931d970577bd26db2ad8e71d645c4e9148a8fed8af6543fe7ef9be"
+  url "https://files.pythonhosted.org/packages/99/86/4006d32ded56fd7cefe0e9ff775cd3c68d72ddbaa81fe8f6403a50120bcd/flambeau-1.1.0.tar.gz"
+  sha256 "ce11a47c11b616e1e705e6a007211a3e8b7c1b98d17cbc310f19b918cae6beae"
   license "Apache-2.0"
 
   depends_on "python@3.12"
